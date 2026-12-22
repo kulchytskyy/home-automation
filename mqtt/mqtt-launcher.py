@@ -105,8 +105,14 @@ def runprog(topic, param=None):
 
     try:
         res = subprocess.check_output(cmd, stdin=None, stderr=subprocess.STDOUT, shell=False, universal_newlines=True, cwd='/tmp')
+        if res:
+            logging.debug("Shell output (t=%s):\n%s" % (topic, res.strip()))
+    except subprocess.CalledProcessError as e:
+        res = "*****> %s" % str(e.output)
+        logging.error("Shell error (t=%s):\n%s" % (topic, res.strip()))
     except Exception as e:
         res = "*****> %s" % str(e)
+        logging.error("General error (t=%s): %s" % (topic, res))
 
     payload = res.rstrip('\n')
     (res, mid) =  mqttc.publish(publish, payload, qos=qos, retain=False)

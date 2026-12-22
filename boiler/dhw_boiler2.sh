@@ -26,7 +26,7 @@ check $boiler2_ch_temp 90 gt "BOILER2 CH TEMP"
 #notify if valve is closed
 diff="$(echo $boiler2_ch_temp - $boiler1_ch_temp | bc)"
 echo $diff
-if (( $(echo "$diff > 13" | bc -l) && $(echo "$boiler2_ch_temp > 40" | bc -l) )); then
+if (( $(echo "$diff > 13" | bc -l) && $(echo "$boiler2_ch_temp > 45" | bc -l) )); then
 	echo "OPEN BOILER2 VALVE!!!"
 	$DIR/../notify/alert.sh "OPEN BOILER2 VALVE!!! boiler2: $boiler2_ch_temp, boiler1: $boiler1_ch_temp"
 fi	
