@@ -21,7 +21,7 @@ if [[ $BOILER_ON -eq 1 ]]; then
 	if (( $(echo "$BMS_CURRENT < $BMS_MIN_CURRENT" | bc -l) )); then
 		echo "`date` Disabling water boiler $BMS_CURRENT < $BMS_MIN_CURRENT" | tee -a $LOGFILE
 
-    		bash $DIR/../../relay/water_boiler/off.sh
+    		bash $DIR/off.sh
 	       	#$DIR/../../notify/notify.sh "Disabling water boiler"
     	fi
 fi

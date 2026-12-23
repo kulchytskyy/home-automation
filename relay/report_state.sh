@@ -35,6 +35,6 @@ report() {
 
 # Run each in its own subshell, so one failing does not stop the other
 rc=0
-( report water_boiler ) || rc=1
+( report dhw_electric_heater ) || rc=1
 ( report radiator ) || rc=1
 exit $rc

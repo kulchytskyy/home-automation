@@ -45,7 +45,7 @@ if [ "$CONTROLLER_STATUS" = '"active"' ] && [ "$MODULE_STATUS" = '"active"' ] &&
 		if [[ `cat /var/ha/boiler/dhw` == "WATER" ]]; then
         		echo "Reached DHW max temperature $DHW_MAX_TEMP. Switching to HOUSE heating."
         		notify --text "Reached DHW max temperature $DHW_MAX_TEMP. Switching to HOUSE heating."
-	       		bash $DIR/relay/house.sh
+	       		bash $DIR/../relay/wood_boiler_valve/to_house.sh
 	       	else
 	       		echo "Already switched to house heating."
 	       	fi
@@ -56,7 +56,7 @@ if [ "$CONTROLLER_STATUS" = '"active"' ] && [ "$MODULE_STATUS" = '"active"' ] &&
 	        	if (( $(echo "$FAN < $FAN_MAX" | bc -l) )) && (( $(echo "$CH_TEMP > $CH_TEMP_MIN" | bc -l) )); then
 	        		echo "Switching to WATER heating."
 	        		notify --text "Switching to WATER heating."
-			       	bash $DIR/relay/water.sh
+			       	bash $DIR/../relay/wood_boiler_valve/to_dhw.sh
 			else
 				echo "Cannot switch to water heating."
 	        	fi
@@ -75,6 +75,6 @@ else
 	if [[ `cat /var/ha/boiler/dhw` == "WATER" ]]; then
         	echo "Disabling WATER heating."
         	notify --text "Boiler is not active. Disabling WATER heating."
-	       	bash $DIR/relay/house.sh
+	       	bash $DIR/../relay/wood_boiler_valve/to_house.sh
        	fi
 fi

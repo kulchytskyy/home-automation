@@ -43,7 +43,7 @@ if (( $(echo "$boiler2_ch_temp > $CH_TEMP_SWITCH_ON" | bc -l) )); then
 	if [[ `cat /var/ha/boiler/dhw` == "HOUSE" ]]; then
        		echo "Switching on DHW heating."
        		$DIR/../notify/notify.sh "Switching on DHW heating ($boiler2_ch_temp)"
-       		bash $DIR/relay/water.sh
+       		bash $DIR/../relay/wood_boiler_valve/to_dhw.sh
        	else
        		echo "Already switched to water heating."
        	fi
@@ -51,7 +51,7 @@ else
 	if [[ `cat /var/ha/boiler/dhw` == "WATER" ]]; then
        		echo "Switching off DHW heating."
        		$DIR/../notify/notify.sh "Switching off DHW heating ($boiler2_ch_temp))"
-	       	bash $DIR/relay/house.sh
+	       	bash $DIR/../relay/wood_boiler_valve/to_house.sh
 	else
 		echo "Already switched to house heating."
 	fi
