@@ -19,6 +19,11 @@ fi
 echo "BOILER2_CH_TEMP = $BOILER2_CH_TEMP"
 echo "RADIATOR_DISABLED = $RADIATOR_DISABLED"
 
+if ! [[ $BOILER2_CH_TEMP =~ ^-?[0-9]+(\.[0-9]+)?$ ]]; then
+	echo "No valid boiler2 temperature, leaving radiator unchanged"
+	exit 1
+fi
+
 if (( $(echo "$BOILER2_CH_TEMP > $BOILER2_CH_MAX_TEMP" | bc -l) )); then
 	echo "Enabling radiator $BOILER2_CH_TEMP > $BOILER2_CH_MAX_TEMP"
 	if [[ $RADIATOR_DISABLED -eq 0 ]]; then

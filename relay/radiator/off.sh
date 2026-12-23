@@ -5,7 +5,7 @@ LOGFILE=/var/log/ha/radiator.log
 
 source $DIR/pins.sh
 
-echo "`date -u` Enabling radiator" | tee -a $LOGFILE
+echo "`date -u` Disabling radiator" | tee -a $LOGFILE
 
 bash $DIR/../mode.sh
 bash $DIR/../write.sh 1
