@@ -10,11 +10,11 @@ source $DIR/pins.sh
 
 BOILER_ON=$(gpio -g read $PIN)
 if [[ $BOILER_ON -eq 1 ]]; then
-	echo "`date` Boiler is already on" | tee -a $LOGFILE
+	echo "`date` DHW electric heater is already on" | tee -a $LOGFILE
 	exit 0;
 fi
 
-echo "`date` Trying to switch water boiler on" | tee -a $LOGFILE
+echo "`date` Trying to switch DHW electric heater on" | tee -a $LOGFILE
 
 bash $DIR/on.sh
 
@@ -26,6 +26,6 @@ BMS_CURRENT=$("$DIR/../../battery/bms/daly/get_current.sh")
 echo "BMS_CURRENT = $BMS_CURRENT" 
 
 if (( $(echo "$BMS_CURRENT < $BMS_MIN_CURRENT" | bc -l) )); then
-        echo "`date` Disabling water boiler $BMS_CURRENT < $BMS_MIN_CURRENT" | tee -a $LOGFILE
+        echo "`date` Disabling DHW electric heater $BMS_CURRENT < $BMS_MIN_CURRENT" | tee -a $LOGFILE
         bash $DIR/off.sh
 fi
